@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenClaw — AI Automation Systems for Business</title>
+  <title>OpenClaw - AI Automation Systems for Business</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -11,26 +11,29 @@
     /* ========== RESET & BASE ========== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:        #FAFBFE;
-      --bg2:       #F5F5F7;
-      --bg3:       #EFEFEF;
-      --surface:   rgba(255,255,255,0.6);
-      --surface-solid: #FFFFFF;
-      --border:    rgba(0,0,0,0.06);
-      --border2:   rgba(0,113,227,0.18);
-      --blue:      #0071E3;
-      --blue-bright:#2997FF;
-      --cyan:      #30D5C8;
-      --violet:    #8B5CF6;
-      --orange:    #F97316;
-      --orange-dim:#EA580C;
-      --text:      #1D1D1F;
-      --text-secondary: #86868B;
-      --text-tertiary:  #AEAEB2;
-      --glass:     rgba(255,255,255,0.55);
-      --glass-border: rgba(255,255,255,0.5);
-      --glow-blue: rgba(0,113,227,0.08);
-      --glow-violet: rgba(139,92,246,0.08);
+      --bg:        #f8f9fa;
+      --bg2:       #ffffff;
+      --bg3:       #f1f3f5;
+      --surface:   rgba(0,0,0,0.02);
+      --surface-solid: #ffffff;
+      --border:    rgba(0,0,0,0.08);
+      --border2:   rgba(194,3,31,0.2);
+      --red:       #c2031f;
+      --red-bright:#d41830;
+      --red-soft:  rgba(194,3,31,0.06);
+      --blue:      #c2031f;
+      --blue-bright:#d41830;
+      --cyan:      #c2031f;
+      --violet:    #9b1c31;
+      --orange:    #f97316;
+      --orange-dim:#ea580c;
+      --text:      #0f172a;
+      --text-secondary: #475569;
+      --text-tertiary:  #94a3b8;
+      --glass:     rgba(255,255,255,0.7);
+      --glass-border: rgba(0,0,0,0.06);
+      --glow-red:  rgba(194,3,31,0.06);
+      --glow-pink: rgba(194,3,31,0.04);
     }
     html { scroll-behavior: smooth; }
     body {
@@ -47,39 +50,44 @@
 
     /* ========== TYPOGRAPHY ========== */
     .label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--blue);
+      color: var(--text-tertiary);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
     }
-    h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; color: var(--text); }
-    h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: var(--text); }
-    h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--text); }
-    p  { color: var(--text-secondary); line-height: 1.75; }
+    h1 { font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: var(--text); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--text); }
+    h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--text); }
+    p  { color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; }
 
     /* ========== LAYOUT ========== */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    .section { padding: 7rem 0; position: relative; }
-    .section-sm { padding: 4rem 0; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+    .section { padding: 6rem 0; position: relative; }
+    .section-sm { padding: 3rem 0; }
 
     /* ========== GRID BACKGROUND ========== */
     .grid-bg {
       background-image:
-        linear-gradient(rgba(0,113,227,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,113,227,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
       background-size: 80px 80px;
     }
 
     /* ========== FLOATING ORBS ========== */
     .orb {
       position: absolute; border-radius: 50%;
-      filter: blur(80px); opacity: 0.5; pointer-events: none;
+      filter: blur(120px); opacity: 0.5; pointer-events: none;
       animation: float 8s ease-in-out infinite;
     }
-    .orb-1 { width: 500px; height: 500px; background: rgba(0,113,227,0.15); top: -10%; right: -5%; animation-delay: 0s; }
-    .orb-2 { width: 400px; height: 400px; background: rgba(139,92,246,0.12); bottom: 10%; left: -8%; animation-delay: -3s; }
-    .orb-3 { width: 300px; height: 300px; background: rgba(48,213,200,0.1); top: 40%; right: 20%; animation-delay: -5s; }
+    .orb-1 { width: 500px; height: 500px; background: rgba(194,3,31,0.06); top: -10%; right: -5%; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(194,3,31,0.04); bottom: 10%; left: -8%; animation-delay: -3s; }
+    .orb-3 { width: 300px; height: 300px; background: rgba(248,200,200,0.15); top: 40%; right: 20%; animation-delay: -5s; }
     @keyframes float {
       0%, 100% { transform: translateY(0) scale(1); }
       33% { transform: translateY(-20px) scale(1.02); }
@@ -97,9 +105,9 @@
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       padding: 1rem 0;
-      background: rgba(250,251,254,0.72);
+      background: rgba(248,249,250,0.85);
       backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     .nav-inner {
@@ -112,26 +120,29 @@
     }
     .logo-icon {
       width: 34px; height: 34px;
-      background: linear-gradient(135deg, var(--blue), var(--violet));
+      background: var(--text);
       border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; box-shadow: 0 2px 12px rgba(0,113,227,0.2);
+      font-size: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    .logo span { color: var(--blue); }
+    .logo span { color: var(--red); }
     .nav-links { display: flex; gap: 2.5rem; }
-    .nav-links a { font-size: 0.88rem; color: var(--text-secondary); font-weight: 500; transition: color 0.3s; }
+    .nav-links a {
+      font-size: 0.88rem; color: var(--text-secondary); font-weight: 500;
+      transition: color 0.3s;
+    }
     .nav-links a:hover { color: var(--text); }
     .nav-cta {
-      background: var(--blue);
-      color: white;
+      background: var(--red);
+      color: #ffffff;
       padding: 0.55rem 1.4rem;
       border-radius: 980px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
-      box-shadow: 0 2px 12px rgba(0,113,227,0.2);
+      box-shadow: 0 2px 12px rgba(194,3,31,0.2);
     }
-    .nav-cta:hover { background: var(--blue-bright); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,113,227,0.3); }
+    .nav-cta:hover { background: var(--red-bright); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(194,3,31,0.3); }
 
     /* ========== HERO ========== */
     .hero {
@@ -140,14 +151,14 @@
       padding-top: 5rem;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #FAFBFE 0%, #F0F4FF 100%);
+      background: linear-gradient(180deg, #f8f9fa 0%, #f0f2f5 100%);
     }
     .hero::before {
       content: '';
       position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,113,227,0.06) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 80% 60%, rgba(139,92,246,0.05) 0%, transparent 50%);
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(194,3,31,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 60%, rgba(194,3,31,0.03) 0%, transparent 50%);
     }
     .hero-inner {
       position: relative;
@@ -156,18 +167,19 @@
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(0,113,227,0.06);
-      border: 1px solid rgba(0,113,227,0.12);
+      background: var(--bg3);
+      border: 1px solid var(--border);
       border-radius: 100px;
       padding: 0.35rem 1rem;
       margin-bottom: 1.5rem;
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--blue);
+      color: var(--text-secondary);
+      letter-spacing: 0.1em; text-transform: uppercase;
     }
     .badge-dot {
       width: 6px; height: 6px;
-      background: var(--cyan);
+      background: var(--red);
       border-radius: 50%;
       animation: pulse 2s infinite;
     }
@@ -177,64 +189,63 @@
     }
     .hero h1 { margin-bottom: 1.5rem; }
     .hero h1 .highlight {
-      background: linear-gradient(135deg, var(--blue), var(--violet));
+      background: linear-gradient(135deg, var(--red), #e63946);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .hero h1 .highlight-orange {
-      background: linear-gradient(135deg, var(--orange), #FBBF24);
+      background: linear-gradient(135deg, var(--red), #e63946);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .hero-sub {
       font-size: 1.15rem; margin-bottom: 2.5rem; max-width: 500px;
+      color: var(--text-secondary);
     }
     .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--blue);
-      color: white;
+      background: var(--red);
+      color: #ffffff;
       padding: 0.85rem 2rem;
       border-radius: 980px;
       font-weight: 700;
       font-size: 0.95rem;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
-      box-shadow: 0 4px 20px rgba(0,113,227,0.25);
+      box-shadow: 0 4px 20px rgba(194,3,31,0.2);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,113,227,0.35); background: var(--blue-bright); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(194,3,31,0.3); background: var(--red-bright); }
     .btn-ghost {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+      border: 1px solid rgba(0,0,0,0.15);
+      color: var(--text);
       padding: 0.85rem 1.8rem;
       border-radius: 980px;
       font-weight: 600;
       font-size: 0.95rem;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
-      background: var(--glass);
-      backdrop-filter: blur(12px);
+      background: #ffffff;
     }
-    .btn-ghost:hover { border-color: var(--border2); color: var(--text); background: white; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .btn-ghost:hover { border-color: rgba(0,0,0,0.25); box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-1px); }
     .hero-stats {
       display: flex; gap: 2rem; margin-top: 3rem;
       padding-top: 2rem;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(0,0,0,0.08);
     }
     .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; }
     .stat-label { font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.2rem; }
 
-    /* Hero right — abstract visual */
+    /* Hero right - abstract visual */
     .hero-visual {
       position: relative;
       height: 520px;
     }
     .hero-card {
       position: absolute;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
       border-radius: 20px;
       padding: 1.5rem;
-      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       box-shadow: 0 8px 32px rgba(0,0,0,0.06);
       transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
     }
@@ -242,8 +253,9 @@
     .hero-card-main {
       width: 100%;
       top: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.7);
-      border: 1px solid rgba(0,113,227,0.1);
+      background: #ffffff;
+      border: 1px solid rgba(194,3,31,0.12);
+      box-shadow: 0 8px 40px rgba(194,3,31,0.06);
       animation: float 7s ease-in-out infinite;
     }
     .terminal-header {
@@ -255,9 +267,9 @@
     .terminal-body { font-family: 'SF Mono', ui-monospace, 'Cascadia Code', monospace; font-size: 0.82rem; }
     .terminal-line { margin-bottom: 0.4rem; }
     .t-grey { color: var(--text-tertiary); }
-    .t-blue { color: var(--blue); }
-    .t-cyan { color: #0D9488; }
-    .t-green { color: #16A34A; }
+    .t-blue { color: var(--red); }
+    .t-cyan { color: var(--red); }
+    .t-green { color: #16a34a; }
     .t-orange { color: var(--orange); }
     .t-white { color: var(--text); }
     .blink { animation: blink 1s step-end infinite; }
@@ -268,6 +280,8 @@
       bottom: 20px; right: -20px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.08);
       animation: float 6s ease-in-out infinite; animation-delay: -2s;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
     }
     .hero-card-mini2 {
       width: 190px;
@@ -275,18 +289,20 @@
       transform: translateY(-50%);
       box-shadow: 0 12px 40px rgba(0,0,0,0.08);
       animation: float 8s ease-in-out infinite; animation-delay: -4s;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
     }
     .mini-label { font-size: 0.7rem; color: var(--text-tertiary); margin-bottom: 0.5rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
     .mini-value { font-size: 1.4rem; font-weight: 800; color: var(--text); }
-    .mini-sub { font-size: 0.72rem; color: var(--blue); margin-top: 0.2rem; }
-    .mini-bar { height: 4px; background: var(--bg3); border-radius: 99px; margin-top: 0.8rem; overflow: hidden; }
+    .mini-sub { font-size: 0.72rem; color: var(--red); margin-top: 0.2rem; }
+    .mini-bar { height: 4px; background: rgba(0,0,0,0.06); border-radius: 99px; margin-top: 0.8rem; overflow: hidden; }
     .mini-bar-fill { height: 100%; border-radius: 99px; }
 
     /* ========== TICKER ========== */
     .ticker {
-      background: white;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
       padding: 1rem 0;
       overflow: hidden;
     }
@@ -301,7 +317,7 @@
       display: flex; align-items: center; gap: 0.7rem;
       font-size: 0.82rem; font-weight: 600; color: var(--text-tertiary);
     }
-    .ticker-item svg { color: var(--blue); flex-shrink: 0; }
+    .ticker-item svg { color: var(--red); flex-shrink: 0; }
 
     /* ========== SECTION HEADER ========== */
     .section-header { text-align: center; margin-bottom: 4rem; }
@@ -311,18 +327,20 @@
 
     /* ========== PAIN SECTION ========== */
     .pain-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
     }
     .pain-item {
-      background: white;
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
       padding: 2rem;
       transition: all 0.3s;
     }
-    .pain-item:hover { background: var(--bg2); }
+    .pain-item:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); transform: translateY(-3px); }
     .pain-icon {
       width: 44px; height: 44px;
       display: flex; align-items: center; justify-content: center;
@@ -342,23 +360,24 @@
       content: '';
       position: absolute; top: 36px; left: 12.5%; right: 12.5%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--blue), var(--violet), var(--blue), transparent);
+      background: linear-gradient(90deg, transparent, rgba(194,3,31,0.3), rgba(194,3,31,0.5), rgba(194,3,31,0.3), transparent);
     }
     .step { padding: 0 1.5rem; text-align: center; }
     .step-num {
       width: 72px; height: 72px;
       border-radius: 50%;
-      background: white;
-      border: 1px solid var(--border2);
+      background: var(--bg2);
+      border: 1px solid rgba(194,3,31,0.15);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.5rem;
       margin: 0 auto 1.5rem;
       position: relative;
       z-index: 1;
-      box-shadow: 0 4px 16px rgba(0,113,227,0.08);
+      box-shadow: 0 4px 16px rgba(194,3,31,0.06);
       transition: all 0.3s;
+      color: var(--red);
     }
-    .step:hover .step-num { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,113,227,0.15); }
+    .step:hover .step-num { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(194,3,31,0.12); }
     .step h3 { margin-bottom: 0.5rem; font-size: 1rem; }
     .step p { font-size: 0.85rem; }
 
@@ -367,28 +386,27 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
     }
     .service-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
       padding: 2rem;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
       position: relative;
       overflow: hidden;
-      backdrop-filter: blur(20px);
     }
     .service-card::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
       opacity: 0;
       transition: opacity 0.4s;
     }
-    .service-card:hover { border-color: var(--border2); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
+    .service-card:hover { border-color: rgba(194,3,31,0.15); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
     .service-card:hover::before { opacity: 1; }
     .service-card.featured {
-      border-color: rgba(0,113,227,0.15);
-      background: linear-gradient(135deg, rgba(0,113,227,0.04), white);
+      border-color: rgba(194,3,31,0.12);
+      background: linear-gradient(135deg, rgba(194,3,31,0.02), var(--bg2));
     }
     .service-icon {
       width: 48px; height: 48px;
@@ -404,9 +422,9 @@
       font-size: 0.7rem; font-weight: 600;
       padding: 0.25rem 0.7rem;
       border-radius: 100px;
-      background: rgba(0,113,227,0.06);
-      border: 1px solid rgba(0,113,227,0.12);
-      color: var(--blue);
+      background: rgba(194,3,31,0.06);
+      border: 1px solid rgba(194,3,31,0.12);
+      color: var(--red);
     }
 
     /* ========== DEPLOYMENT MODELS ========== */
@@ -414,23 +432,23 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
     }
     .deploy-card {
-      border-radius: 20px;
+      border-radius: 24px;
       padding: 2rem;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0,0,0,0.06);
       position: relative;
-      background: white;
+      background: var(--bg2);
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     .deploy-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
     .deploy-card.recommended {
-      border-color: rgba(0,113,227,0.2);
-      background: linear-gradient(135deg, rgba(0,113,227,0.03), white);
-      box-shadow: 0 4px 20px rgba(0,113,227,0.08);
+      border-color: rgba(194,3,31,0.15);
+      background: linear-gradient(135deg, rgba(194,3,31,0.02), var(--bg2));
+      box-shadow: 0 4px 20px rgba(194,3,31,0.06);
     }
     .deploy-badge {
       position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: var(--blue);
-      color: white;
+      background: var(--red);
+      color: #ffffff;
       font-size: 0.7rem; font-weight: 700;
       padding: 0.2rem 0.8rem;
       border-radius: 100px;
@@ -439,7 +457,7 @@
     }
     .deploy-letter {
       font-size: 2.5rem; font-weight: 900;
-      background: linear-gradient(135deg, var(--blue), var(--violet));
+      background: linear-gradient(135deg, var(--red), #e63946);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
       margin-bottom: 0.5rem;
@@ -454,7 +472,7 @@
     }
     .deploy-features li::before {
       content: '›';
-      color: var(--blue); font-weight: 800; flex-shrink: 0; margin-top: 0.05rem;
+      color: var(--red); font-weight: 800; flex-shrink: 0; margin-top: 0.05rem;
     }
 
     /* ========== INDUSTRIES ========== */
@@ -462,15 +480,15 @@
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
     }
     .industry-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 20px;
       padding: 1.5rem;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
       cursor: default;
     }
     .industry-card:hover {
-      border-color: var(--border2);
+      border-color: rgba(194,3,31,0.15);
       transform: translateY(-4px);
       box-shadow: 0 12px 32px rgba(0,0,0,0.06);
     }
@@ -480,9 +498,9 @@
     .industry-card .pill {
       display: inline-block;
       font-size: 0.67rem; font-weight: 700;
-      color: var(--blue);
-      background: rgba(0,113,227,0.06);
-      border: 1px solid rgba(0,113,227,0.12);
+      color: var(--red);
+      background: rgba(194,3,31,0.06);
+      border: 1px solid rgba(194,3,31,0.12);
       border-radius: 100px;
       padding: 0.15rem 0.6rem;
       margin-top: 0.8rem;
@@ -495,23 +513,23 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
     }
     .pricing-card {
-      background: white;
-      border: 1px solid var(--border);
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
       border-radius: 24px;
       padding: 2.5rem 2rem;
       position: relative;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
     }
-    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.06); }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
     .pricing-card.featured {
-      border-color: rgba(0,113,227,0.2);
-      background: linear-gradient(170deg, rgba(0,113,227,0.04), white 50%);
-      box-shadow: 0 8px 40px rgba(0,113,227,0.08);
+      border-color: rgba(194,3,31,0.15);
+      background: linear-gradient(170deg, rgba(194,3,31,0.03), var(--bg2) 50%);
+      box-shadow: 0 8px 40px rgba(194,3,31,0.06);
     }
     .pricing-pill {
       position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--blue), var(--violet));
-      color: white;
+      background: var(--red);
+      color: #ffffff;
       font-size: 0.7rem; font-weight: 700;
       padding: 0.25rem 1rem;
       border-radius: 100px;
@@ -527,14 +545,14 @@
     .pricing-price span { font-size: 1.2rem; font-weight: 600; color: var(--text-tertiary); }
     .pricing-setup { font-size: 0.82rem; color: var(--text-tertiary); margin-bottom: 1.5rem; }
     .pricing-setup strong { color: var(--text-secondary); }
-    .pricing-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+    .pricing-divider { height: 1px; background: rgba(0,0,0,0.06); margin-bottom: 1.5rem; }
     .pricing-features { list-style: none; margin-bottom: 2rem; }
     .pricing-features li {
       display: flex; align-items: flex-start; gap: 0.8rem;
       font-size: 0.87rem; color: var(--text-secondary);
       margin-bottom: 0.8rem;
     }
-    .pricing-features li .check { color: var(--blue); font-weight: 800; flex-shrink: 0; }
+    .pricing-features li .check { color: var(--red); font-weight: 800; flex-shrink: 0; }
     .pricing-cta {
       display: block; text-align: center;
       padding: 0.85rem;
@@ -543,16 +561,16 @@
       transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     .pricing-cta-primary {
-      background: var(--blue);
-      color: white;
-      box-shadow: 0 4px 16px rgba(0,113,227,0.25);
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(194,3,31,0.2);
     }
-    .pricing-cta-primary:hover { box-shadow: 0 8px 32px rgba(0,113,227,0.35); transform: translateY(-1px); background: var(--blue-bright); }
+    .pricing-cta-primary:hover { box-shadow: 0 8px 32px rgba(194,3,31,0.3); transform: translateY(-1px); background: var(--red-bright); }
     .pricing-cta-ghost {
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0,0,0,0.12);
       color: var(--text-secondary);
     }
-    .pricing-cta-ghost:hover { border-color: var(--border2); color: var(--text); background: var(--bg2); }
+    .pricing-cta-ghost:hover { border-color: rgba(194,3,31,0.2); color: var(--text); background: rgba(194,3,31,0.03); }
 
     /* ========== PROCESS ========== */
     .process-timeline { position: relative; }
@@ -560,7 +578,7 @@
       content: '';
       position: absolute; left: 31px; top: 0; bottom: 0;
       width: 1px;
-      background: linear-gradient(to bottom, transparent, var(--blue), var(--violet), transparent);
+      background: linear-gradient(to bottom, transparent, rgba(194,3,31,0.3), rgba(194,3,31,0.15), transparent);
     }
     .process-item {
       display: flex; gap: 2rem;
@@ -573,12 +591,13 @@
     .process-num {
       width: 62px; height: 62px;
       border-radius: 50%;
-      background: white;
-      border: 1px solid var(--border2);
+      background: var(--bg2);
+      border: 1px solid rgba(194,3,31,0.15);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.3rem;
       position: relative; z-index: 1;
-      box-shadow: 0 4px 16px rgba(0,113,227,0.08);
+      box-shadow: 0 4px 16px rgba(194,3,31,0.06);
+      color: var(--red);
     }
     .process-content {
       padding-top: 0.8rem;
@@ -593,19 +612,18 @@
       margin-bottom: 4rem;
     }
     .result-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
       padding: 2rem;
       text-align: center;
-      backdrop-filter: blur(20px);
       transition: all 0.3s;
     }
     .result-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
     .result-num {
       font-size: 3rem; font-weight: 900;
       letter-spacing: -0.04em;
-      background: linear-gradient(135deg, var(--blue), var(--violet));
+      background: linear-gradient(135deg, var(--red), #e63946);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
       margin-bottom: 0.3rem;
@@ -617,14 +635,14 @@
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem;
     }
     .stack-item {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 16px;
       padding: 1.2rem 1rem;
       text-align: center;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
     }
-    .stack-item:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+    .stack-item:hover { border-color: rgba(194,3,31,0.15); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
     .stack-item .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
     .stack-item .name { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
 
@@ -633,13 +651,13 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
     }
     .testimonial {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--bg2);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
       padding: 2rem;
       transition: all 0.3s;
     }
-    .testimonial:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+    .testimonial:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
     .testimonial .stars { color: #F59E0B; font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
     .testimonial blockquote { font-size: 0.92rem; color: var(--text-secondary); font-style: italic; margin-bottom: 1.5rem; line-height: 1.7; }
     .testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
@@ -654,23 +672,24 @@
     /* ========== FAQ ========== */
     .faq { max-width: 800px; margin: 0 auto; }
     .faq-item {
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0,0,0,0.06);
       border-radius: 16px;
       margin-bottom: 0.8rem;
       overflow: hidden;
       transition: all 0.3s;
     }
-    .faq-item:hover { border-color: var(--border2); }
+    .faq-item:hover { border-color: rgba(194,3,31,0.15); }
     .faq-q {
       padding: 1.3rem 1.5rem;
       font-weight: 600;
       font-size: 0.95rem;
-      background: white;
+      background: var(--bg2);
       display: flex; justify-content: space-between; align-items: center;
       cursor: pointer;
       transition: background 0.3s;
+      color: var(--text);
     }
-    .faq-q:hover { background: var(--bg2); }
+    .faq-q:hover { background: var(--bg3); }
     .faq-q span { color: var(--text-tertiary); font-size: 1.2rem; transition: transform 0.3s; }
     .faq-item.open .faq-q span { transform: rotate(45deg); }
     .faq-a {
@@ -679,20 +698,20 @@
       overflow: hidden;
       font-size: 0.88rem;
       color: var(--text-secondary);
-      background: var(--bg2);
+      background: var(--bg3);
       line-height: 1.75;
       transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
     }
     .faq-item.open .faq-a {
       padding: 1.2rem 1.5rem;
       max-height: 300px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(0,0,0,0.06);
     }
 
     /* ========== CTA SECTION ========== */
     .cta-section {
-      background: linear-gradient(135deg, rgba(0,113,227,0.06), rgba(139,92,246,0.04));
-      border: 1px solid rgba(0,113,227,0.1);
+      background: linear-gradient(135deg, rgba(194,3,31,0.04), rgba(194,3,31,0.02));
+      border: 1px solid rgba(194,3,31,0.1);
       border-radius: 28px;
       padding: 5rem 3rem;
       text-align: center;
@@ -702,7 +721,7 @@
     .cta-section::before {
       content: '';
       position: absolute; inset: 0;
-      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,113,227,0.05), transparent);
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(194,3,31,0.03), transparent);
     }
     .cta-section h2 { margin-bottom: 1rem; position: relative; }
     .cta-section p { font-size: 1.1rem; margin-bottom: 2.5rem; position: relative; }
@@ -710,8 +729,8 @@
 
     /* ========== FOOTER ========== */
     footer {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
+      background: var(--bg3);
+      border-top: 1px solid rgba(0,0,0,0.06);
       padding: 4rem 0 2rem;
     }
     .footer-grid {
@@ -723,33 +742,33 @@
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 0.6rem; }
     .footer-col a { font-size: 0.87rem; color: var(--text-secondary); transition: color 0.2s; }
-    .footer-col a:hover { color: var(--text); }
+    .footer-col a:hover { color: var(--red); }
     .footer-bottom {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 2rem;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(0,0,0,0.06);
       font-size: 0.82rem; color: var(--text-tertiary);
     }
     .footer-legal { display: flex; gap: 1.5rem; }
     .footer-legal a { color: var(--text-tertiary); transition: color 0.2s; }
-    .footer-legal a:hover { color: var(--text); }
+    .footer-legal a:hover { color: var(--red); }
 
-    /* ========== GLOW DIVIDERS ========== */
+    /* ========== DIVIDERS ========== */
     .glow-divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--blue), var(--violet), var(--blue), transparent);
-      opacity: 0.15;
+      background: linear-gradient(90deg, transparent, rgba(194,3,31,0.15), rgba(194,3,31,0.3), rgba(194,3,31,0.15), transparent);
+      opacity: 0.5;
       margin: 0;
     }
 
     /* ========== UTILITY ========== */
     .text-gradient {
-      background: linear-gradient(135deg, var(--blue), var(--violet));
+      background: linear-gradient(135deg, var(--red), #e63946);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .text-orange {
-      background: linear-gradient(135deg, var(--orange), #FBBF24);
+      background: linear-gradient(135deg, var(--red), #e63946);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
@@ -775,7 +794,7 @@
 <nav>
   <div class="nav-inner">
     <div class="logo">
-      <div class="logo-icon">🦾</div>
+      <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
       Open<span>Claw</span>
     </div>
     <div class="nav-links">
@@ -800,7 +819,7 @@
       <div>
         <div class="hero-badge">
           <div class="badge-dot"></div>
-          Now onboarding UK businesses — limited availability
+          Now onboarding UK businesses - limited availability
         </div>
         <h1>
           We install your<br>
@@ -809,11 +828,11 @@
           <span class="highlight-orange">business.</span>
         </h1>
         <p class="hero-sub">
-          OpenClaw designs, deploys, and manages custom AI agent systems for UK businesses — on-site hardware or cloud. Zero technical knowledge required. Fixed monthly fee.
+          OpenClaw designs, deploys, and manages custom AI agent systems for UK businesses - on-site hardware or cloud. Zero technical knowledge required. Fixed monthly fee.
         </p>
         <div class="hero-actions">
           <a href="#cta" class="btn-primary">
-            ⚡ Get Your AI System
+            Get Your AI System
           </a>
           <a href="#how-it-works" class="btn-ghost">
             See how it works →
@@ -842,7 +861,7 @@
             <div class="terminal-dot" style="background:#FF5F57"></div>
             <div class="terminal-dot" style="background:#FEBC2E"></div>
             <div class="terminal-dot" style="background:#28C840"></div>
-            <span style="font-size:0.75rem;color:var(--text-tertiary);margin-left:0.5rem;font-family:'SF Mono',ui-monospace,monospace">openclaw — agent-runtime</span>
+            <span style="font-size:0.75rem;color:var(--text-tertiary);margin-left:0.5rem;font-family:'SF Mono',ui-monospace,monospace">openclaw - agent-runtime</span>
           </div>
           <div class="terminal-body">
             <div class="terminal-line"><span class="t-grey">// OpenClaw Agent Runtime v2.4.1</span></div>
@@ -869,7 +888,7 @@
           <div class="mini-value">1,247</div>
           <div class="mini-sub">↑ 23% vs last week</div>
           <div class="mini-bar">
-            <div class="mini-bar-fill" style="width:78%;background:linear-gradient(90deg,#3B82F6,#22D3EE)"></div>
+            <div class="mini-bar-fill" style="width:78%;background:linear-gradient(90deg,#c2031f,#e63946)"></div>
           </div>
         </div>
 
@@ -918,36 +937,36 @@
     <div class="section-header" data-animate>
       <div class="label">The Problem</div>
       <h2>Your business is leaking revenue<br>to manual work every single day</h2>
-      <p>AI exists. You know you should be using it. But between the tools, the jargon, and the time to figure it out — most businesses don't. We do it for you.</p>
+      <p>AI exists. You know you should be using it. But between the tools, the jargon, and the time to figure it out - most businesses don't. We do it for you.</p>
     </div>
     <div class="pain-grid">
       <div class="pain-item">
-        <div class="pain-icon" style="background:rgba(239,68,68,0.1)">😤</div>
+        <div class="pain-icon" style="background:rgba(239,68,68,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
         <h3>Enquiries going unanswered</h3>
         <p>38% of inbound leads arrive outside office hours. Without an AI system, you're handing revenue to competitors who respond faster.</p>
       </div>
       <div class="pain-item">
-        <div class="pain-icon" style="background:rgba(249,115,22,0.1)">⏳</div>
+        <div class="pain-icon" style="background:rgba(249,115,22,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
         <h3>Admin consuming your team</h3>
-        <p>Your best people are doing data entry, chasing invoices, and booking appointments — tasks a well-configured AI agent handles in seconds.</p>
+        <p>Your best people are doing data entry, chasing invoices, and booking appointments - tasks a well-configured AI agent handles in seconds.</p>
       </div>
       <div class="pain-item">
-        <div class="pain-icon" style="background:rgba(234,179,8,0.1)">💸</div>
+        <div class="pain-icon" style="background:rgba(234,179,8,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="1.5"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div>
         <h3>Paying for headcount you shouldn't need</h3>
-        <p>One AI agent system can handle the workload of a part-time role at a fraction of the cost — and it works nights, weekends, and bank holidays.</p>
+        <p>One AI agent system can handle the workload of a part-time role at a fraction of the cost - and it works nights, weekends, and bank holidays.</p>
       </div>
       <div class="pain-item">
-        <div class="pain-icon" style="background:rgba(168,85,247,0.1)">🤯</div>
+        <div class="pain-icon" style="background:rgba(168,85,247,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.5"><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
         <h3>Overwhelmed by the options</h3>
-        <p>Make, Zapier, n8n, ChatGPT, OpenAI, agents — the tools exist but the implementation is a full-time job. We handle every layer so you don't have to.</p>
+        <p>Make, Zapier, n8n, ChatGPT, OpenAI, agents - the tools exist but the implementation is a full-time job. We handle every layer so you don't have to.</p>
       </div>
       <div class="pain-item">
-        <div class="pain-icon" style="background:rgba(59,130,246,0.1)">🔒</div>
+        <div class="pain-icon" style="background:rgba(59,130,246,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
         <h3>Worried about data and compliance</h3>
-        <p>UK GDPR, client confidentiality, data sovereignty — every OpenClaw deployment is built to be compliant from day one. Your data doesn't leave the UK.</p>
+        <p>UK GDPR, client confidentiality, data sovereignty - every OpenClaw deployment is built to be compliant from day one. Your data doesn't leave the UK.</p>
       </div>
       <div class="pain-item">
-        <div class="pain-icon" style="background:rgba(34,211,238,0.1)">📊</div>
+        <div class="pain-icon" style="background:rgba(194,3,31,0.06)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2031f" stroke-width="1.5"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
         <h3>No visibility into what's working</h3>
         <p>Most businesses using AI tools have no idea if they're actually delivering ROI. Every OpenClaw system comes with a live dashboard showing exactly what your AI did and what it generated.</p>
       </div>
@@ -964,26 +983,26 @@
     <div class="section-header" data-animate>
       <div class="label">The Process</div>
       <h2>From discovery call to<br><span class="text-gradient">live AI system</span> in 14 days</h2>
-      <p>A proven 4-stage process that takes you from zero to a fully operational AI infrastructure — managed entirely by OpenClaw.</p>
+      <p>A proven 4-stage process that takes you from zero to a fully operational AI infrastructure - managed entirely by OpenClaw.</p>
     </div>
     <div class="steps">
       <div class="step">
-        <div class="step-num">🔍</div>
+        <div class="step-num">01</div>
         <h3>Discovery</h3>
         <p>We map your workflows, identify the highest-ROI automation opportunities, and design your system architecture. 90-minute session.</p>
       </div>
       <div class="step">
-        <div class="step-num">🛠️</div>
+        <div class="step-num">02</div>
         <h3>Build</h3>
-        <p>Our team builds your custom AI agent stack — integrations, workflows, and knowledge bases — all tested against your real data before deployment.</p>
+        <p>Our team builds your custom AI agent stack - integrations, workflows, and knowledge bases - all tested against your real data before deployment.</p>
       </div>
       <div class="step">
-        <div class="step-num">🚀</div>
+        <div class="step-num">03</div>
         <h3>Deploy</h3>
-        <p>We install your system — on-site hardware or cloud — configure all connections, and go live. You see your AI working within hours.</p>
+        <p>We install your system - on-site hardware or cloud - configure all connections, and go live. You see your AI working within hours.</p>
       </div>
       <div class="step">
-        <div class="step-num">📈</div>
+        <div class="step-num">04</div>
         <h3>Manage</h3>
         <p>OpenClaw monitors, optimises, and expands your system monthly. Monthly reports show exactly what your AI delivered. You never touch the tech.</p>
       </div>
@@ -1004,9 +1023,9 @@
     </div>
     <div class="services-grid">
       <div class="service-card featured">
-        <div class="service-icon" style="background:rgba(59,130,246,0.15)">🤖</div>
+        <div class="service-icon" style="background:rgba(194,3,31,0.06)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2031f" stroke-width="1.5"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><rect x="3" y="10" width="18" height="12" rx="2"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div>
         <h3>Lead Qualification &amp; Nurture Agents</h3>
-        <p>AI agents that respond to inbound enquiries instantly, qualify prospects against your criteria, update your CRM, and book appointments — 24 hours a day.</p>
+        <p>AI agents that respond to inbound enquiries instantly, qualify prospects against your criteria, update your CRM, and book appointments - 24 hours a day.</p>
         <div class="service-tags">
           <span class="tag">24/7 Response</span>
           <span class="tag">CRM Sync</span>
@@ -1014,7 +1033,7 @@
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon" style="background:rgba(34,211,238,0.12)">📞</div>
+        <div class="service-icon" style="background:rgba(194,3,31,0.06)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2031f" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
         <h3>AI Voice Agents</h3>
         <p>Intelligent voice systems that handle inbound calls, answer queries from your knowledge base, and escalate only what genuinely needs a human.</p>
         <div class="service-tags">
@@ -1024,16 +1043,16 @@
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon" style="background:rgba(249,115,22,0.12)">📄</div>
+        <div class="service-icon" style="background:rgba(249,115,22,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
         <h3>Document Processing Pipelines</h3>
-        <p>Automated extraction, classification, and routing of documents — contracts, invoices, applications. Structured data out, decisions made, human review only where needed.</p>
+        <p>Automated extraction, classification, and routing of documents - contracts, invoices, applications. Structured data out, decisions made, human review only where needed.</p>
         <div class="service-tags">
           <span class="tag">OCR + AI Extraction</span>
           <span class="tag">Auto-Classification</span>
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon" style="background:rgba(168,85,247,0.12)">⚙️</div>
+        <div class="service-icon" style="background:rgba(168,85,247,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.32 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
         <h3>Workflow &amp; Operations Automation</h3>
         <p>Connect your CRM, email, calendar, accounting software, and other tools into intelligent workflows that run without manual triggering or oversight.</p>
         <div class="service-tags">
@@ -1043,16 +1062,16 @@
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon" style="background:rgba(74,222,128,0.12)">📅</div>
+        <div class="service-icon" style="background:rgba(74,222,128,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
         <h3>Appointment &amp; Scheduling Systems</h3>
-        <p>AI-powered scheduling that handles bookings, reminders, rescheduling, and follow-ups — reducing no-shows and filling gaps without manual intervention.</p>
+        <p>AI-powered scheduling that handles bookings, reminders, rescheduling, and follow-ups - reducing no-shows and filling gaps without manual intervention.</p>
         <div class="service-tags">
           <span class="tag">Automated Reminders</span>
           <span class="tag">Rescheduling</span>
         </div>
       </div>
       <div class="service-card">
-        <div class="service-icon" style="background:rgba(252,211,77,0.12)">📊</div>
+        <div class="service-icon" style="background:rgba(252,211,77,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.5"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
         <h3>Reporting &amp; Intelligence Dashboards</h3>
         <p>A live dashboard showing what your AI system is doing, what it's generating, and where further opportunity exists. No spreadsheets. Always on.</p>
         <div class="service-tags">
@@ -1090,7 +1109,7 @@
       <div class="deploy-card recommended">
         <div class="deploy-badge">Recommended</div>
         <div class="deploy-letter">C</div>
-        <h3>Hybrid — On-Site + Cloud</h3>
+        <h3>Hybrid - On-Site + Cloud</h3>
         <p>Physical hardware installed at your premises. Your AI system runs locally. Connected to OpenClaw's cloud management backbone for monitoring and updates.</p>
         <ul class="deploy-features">
           <li>Mac Mini M4 installed on-site</li>
@@ -1126,77 +1145,77 @@
     <div class="section-header" data-animate>
       <div class="label">Industries We Serve</div>
       <h2>Built for the businesses<br>AI hasn't reached yet</h2>
-      <p>We don't serve Fortune 500 companies. We serve the businesses that have been left behind by enterprise AI — and we make them competitive.</p>
+      <p>We don't serve Fortune 500 companies. We serve the businesses that have been left behind by enterprise AI - and we make them competitive.</p>
     </div>
     <div class="industries-grid">
       <div class="industry-card">
-        <div class="industry-emoji">🏠</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">RE</div>
         <h3>Letting &amp; Estate Agents</h3>
         <p>24/7 enquiry response, tenancy automation, maintenance routing, compliance docs.</p>
         <div class="pill">High Priority</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🦷</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">DT</div>
         <h3>Dental Practices</h3>
         <p>Patient recall, appointment systems, insurance processing, admin reduction.</p>
         <div class="pill">High Priority</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🐾</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">VT</div>
         <h3>Veterinary Clinics</h3>
         <p>Appointment management, reminders, follow-up care, billing automation.</p>
         <div class="pill">High Priority</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">⚖️</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">LW</div>
         <h3>Solicitors &amp; Law Firms</h3>
         <p>Client intake, document processing, deadline tracking, billing automation.</p>
         <div class="pill">High Priority</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🔧</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">TR</div>
         <h3>Building Trades</h3>
         <p>Lead qualification, quote follow-up, job scheduling, review generation.</p>
         <div class="pill">Fast ROI</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">👔</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">RC</div>
         <h3>Recruitment Agencies</h3>
         <p>CV screening, candidate outreach, interview scheduling, compliance docs.</p>
         <div class="pill">Fast ROI</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🦷</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">OP</div>
         <h3>Accountancy Firms</h3>
         <p>Client onboarding, document collection, deadline reminders, reporting.</p>
         <div class="pill">Fast ROI</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🚗</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">AU</div>
         <h3>Car Dealerships</h3>
         <p>Lead management, finance pre-qualification, service reminders, reviews.</p>
         <div class="pill">Available</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🏥</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">HC</div>
         <h3>Allied Health Clinics</h3>
         <p>Patient booking, recall sequences, outcome tracking, insurance claims.</p>
         <div class="pill">Available</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🛡️</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">SC</div>
         <h3>Insurance Brokers</h3>
         <p>Renewal automation, document processing, client follow-up sequences.</p>
         <div class="pill">Available</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🚛</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">LG</div>
         <h3>Logistics &amp; Couriers</h3>
         <p>Dispatch automation, customer updates, exception handling, invoicing.</p>
         <div class="pill">Available</div>
       </div>
       <div class="industry-card">
-        <div class="industry-emoji">🎓</div>
+        <div class="industry-emoji" style="font-family:'SF Mono',monospace;font-size:0.75rem;font-weight:600">ED</div>
         <h3>Childcare &amp; Nurseries</h3>
         <p>Parent communication, EYFS documentation, staff scheduling, compliance.</p>
         <div class="pill">Available</div>
@@ -1225,7 +1244,7 @@
       </div>
       <div class="result-card">
         <div class="result-num">38%</div>
-        <div class="result-label">of inbound leads arrive out of hours — captured automatically</div>
+        <div class="result-label">of inbound leads arrive out of hours - captured automatically</div>
       </div>
       <div class="result-card">
         <div class="result-num">&lt;8s</div>
@@ -1237,23 +1256,23 @@
     <div class="testimonials-grid">
       <div class="testimonial">
         <div class="stars">★★★★★</div>
-        <blockquote>"We were missing enquiries every weekend. OpenClaw installed a system that now handles every inbound lead, qualifies them, books viewings and updates our CRM — automatically. Our Monday morning pipeline is full before we even open the office."</blockquote>
+        <blockquote>"We were missing enquiries every weekend. OpenClaw installed a system that now handles every inbound lead, qualifies them, books viewings and updates our CRM - automatically. Our Monday morning pipeline is full before we even open the office."</blockquote>
         <div class="testimonial-author">
-          <div class="author-avatar" style="background:linear-gradient(135deg,#3B82F6,#22D3EE)">SC</div>
+          <div class="author-avatar" style="background:linear-gradient(135deg,#c2031f,#e63946)">SC</div>
           <div>
             <div class="author-name">Sarah C.</div>
-            <div class="author-role">Director, Residential Lettings Agency — Manchester</div>
+            <div class="author-role">Director, Residential Lettings Agency - Manchester</div>
           </div>
         </div>
       </div>
       <div class="testimonial">
         <div class="stars">★★★★★</div>
-        <blockquote>"The Mac Mini in our office sounds strange but it genuinely changed how I think about the business. It's our AI system — it handles the admin while we focus on patients. We've recovered over £8,000 in missed appointment revenue since going live."</blockquote>
+        <blockquote>"The Mac Mini in our office sounds strange but it genuinely changed how I think about the business. It's our AI system - it handles the admin while we focus on patients. We've recovered over £8,000 in missed appointment revenue since going live."</blockquote>
         <div class="testimonial-author">
           <div class="author-avatar" style="background:linear-gradient(135deg,#F97316,#FCD34D)">DP</div>
           <div>
             <div class="author-name">Dr. P.</div>
-            <div class="author-role">Principal Dentist — Birmingham</div>
+            <div class="author-role">Principal Dentist - Birmingham</div>
           </div>
         </div>
       </div>
@@ -1261,10 +1280,10 @@
         <div class="stars">★★★★★</div>
         <blockquote>"As a plumbing contractor I was losing jobs to slower response times. OpenClaw set me up with a system that replies to every enquiry in seconds, sends my quote follow-ups, and even asks for reviews after the job. Turnover's up 40% in six months."</blockquote>
         <div class="testimonial-author">
-          <div class="author-avatar" style="background:linear-gradient(135deg,#22D3EE,#4ADE80)">JH</div>
+          <div class="author-avatar" style="background:linear-gradient(135deg,#e63946,#F97316)">JH</div>
           <div>
             <div class="author-name">James H.</div>
-            <div class="author-role">Owner, Residential Plumbing — Leeds</div>
+            <div class="author-role">Owner, Residential Plumbing - Leeds</div>
           </div>
         </div>
       </div>
@@ -1283,18 +1302,18 @@
       <h2 style="font-size:1.8rem">Built on enterprise-grade open infrastructure</h2>
     </div>
     <div class="stack-grid">
-      <div class="stack-item"><div class="icon">⚙️</div><div class="name">n8n</div></div>
-      <div class="stack-item"><div class="icon">🐘</div><div class="name">PostgreSQL</div></div>
-      <div class="stack-item"><div class="icon">🍎</div><div class="name">Mac Mini M4</div></div>
-      <div class="stack-item"><div class="icon">🔐</div><div class="name">Tailscale VPN</div></div>
-      <div class="stack-item"><div class="icon">🤖</div><div class="name">Claude AI</div></div>
-      <div class="stack-item"><div class="icon">📊</div><div class="name">Grafana</div></div>
-      <div class="stack-item"><div class="icon">🟠</div><div class="name">Hetzner VPS</div></div>
-      <div class="stack-item"><div class="icon">🔑</div><div class="name">Doppler Secrets</div></div>
-      <div class="stack-item"><div class="icon">🧠</div><div class="name">GPT-4o</div></div>
-      <div class="stack-item"><div class="icon">🗄️</div><div class="name">Qdrant</div></div>
-      <div class="stack-item"><div class="icon">🌐</div><div class="name">Caddy TLS</div></div>
-      <div class="stack-item"><div class="icon">📦</div><div class="name">Docker</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">n8</div><div class="name">n8n</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">PG</div><div class="name">PostgreSQL</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">M4</div><div class="name">Mac Mini M4</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">TS</div><div class="name">Tailscale VPN</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">AI</div><div class="name">Claude AI</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">GF</div><div class="name">Grafana</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">HZ</div><div class="name">Hetzner VPS</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">DP</div><div class="name">Doppler Secrets</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">4o</div><div class="name">GPT-4o</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">QD</div><div class="name">Qdrant</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">CD</div><div class="name">Caddy TLS</div></div>
+      <div class="stack-item"><div class="icon" style="font-family:'SF Mono',monospace;font-size:0.7rem;font-weight:600">DK</div><div class="name">Docker</div></div>
     </div>
   </div>
 </section>
@@ -1377,7 +1396,7 @@
     <div class="faq">
       <div class="faq-item">
         <div class="faq-q">Do I need any technical knowledge to work with OpenClaw? <span>+</span></div>
-        <div class="faq-a">None whatsoever. We handle every technical aspect of design, build, deployment, and management. You tell us what problems you want solved in plain language — we translate that into working AI systems.</div>
+        <div class="faq-a">None whatsoever. We handle every technical aspect of design, build, deployment, and management. You tell us what problems you want solved in plain language - we translate that into working AI systems.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">What happens to my data? Is it secure? <span>+</span></div>
@@ -1389,15 +1408,15 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">Who owns the hardware installed at my premises? <span>+</span></div>
-        <div class="faq-a">Hardware is owned by OpenClaw and leased to you for the duration of the contract at no additional cost. This is documented clearly in the service agreement. On cancellation, we arrange collection of the hardware — typically within 5 working days.</div>
+        <div class="faq-a">Hardware is owned by OpenClaw and leased to you for the duration of the contract at no additional cost. This is documented clearly in the service agreement. On cancellation, we arrange collection of the hardware - typically within 5 working days.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">What if the AI makes a mistake? <span>+</span></div>
-        <div class="faq-a">Every workflow is designed with human-in-the-loop checkpoints for decisions above a defined confidence threshold. Our systems escalate to you rather than guess in ambiguous situations. We also monitor for anomalies — if something behaves unexpectedly, we're alerted before you are.</div>
+        <div class="faq-a">Every workflow is designed with human-in-the-loop checkpoints for decisions above a defined confidence threshold. Our systems escalate to you rather than guess in ambiguous situations. We also monitor for anomalies - if something behaves unexpectedly, we're alerted before you are.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Can I expand the system once it's live? <span>+</span></div>
-        <div class="faq-a">Yes — this is explicitly part of our model. Every quarter we review your system's performance and propose expansions. Most clients add 1–2 additional workflows in the first six months as they see the ROI and identify new automation opportunities.</div>
+        <div class="faq-a">Yes - this is explicitly part of our model. Every quarter we review your system's performance and propose expansions. Most clients add 1–2 additional workflows in the first six months as they see the ROI and identify new automation opportunities.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">What tools does OpenClaw use? Can I switch provider later? <span>+</span></div>
@@ -1414,10 +1433,10 @@
     <div class="cta-section">
       <div class="label">Ready?</div>
       <h2>Your business deserves<br>a 24/7 AI workforce</h2>
-      <p>Book a 30-minute discovery call. No sales pressure. We'll map your highest-ROI automation opportunities and tell you exactly what we'd build — before you commit to anything.</p>
+      <p>Book a 30-minute discovery call. No sales pressure. We'll map your highest-ROI automation opportunities and tell you exactly what we'd build - before you commit to anything.</p>
       <div class="cta-actions">
         <a href="mailto:hello@openclaw.ai" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem">
-          ⚡ Book Discovery Call
+          Book Discovery Call
         </a>
         <a href="mailto:hello@openclaw.ai" class="btn-ghost" style="font-size:1rem;padding:1rem 2rem">
           hello@openclaw.ai →
@@ -1434,7 +1453,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo" style="margin-bottom:1rem">
-          <div class="logo-icon">🦾</div>
+          <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
           Open<span>Claw</span>
         </div>
         <p>AI automation systems installed and managed for UK businesses. On-site hardware or cloud. Fixed monthly fee. Zero technical knowledge required.</p>
